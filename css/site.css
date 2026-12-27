@@ -81,3 +81,12 @@ progress{appearance:none;-webkit-appearance:none;width:100%;height:4px;border:0;
 @media(max-width:860px){.doors{grid-template-columns:minmax(0,1fr)}.doors>div+div{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}.flinks{justify-content:start}.rows.plain li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.flinks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hero::before{background:linear-gradient(180deg,rgba(14,31,46,.62) 0,rgba(14,31,46,.5) 45%,rgba(14,31,46,0) 75%)}}
+
+/* Modus und Rollen */
+.modus{background:var(--ink);color:#fff;position:relative;z-index:6}.modus[hidden]{display:none}.modus>div{max-width:1240px;margin:auto;padding:6px clamp(14px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}.modus span{margin-left:14px;opacity:.85}.modus button{min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:2px;background:none;color:#fff;font:inherit;cursor:pointer}.modus button:hover{border-color:#fff}.modus button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}.modus button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body:not([data-rolle]) .nurEcht,body[data-rolle] .nurDemo,body[data-rolle=gast] .ohneGast{display:none}
+body[data-rolle=gast] [data-fuer]:not([data-fuer=gast]),body[data-rolle=lehrer] [data-fuer]:not([data-fuer=lehrer]),body[data-rolle=skischule] [data-fuer]:not([data-fuer=skischule]){display:none}
+.anl{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}.anl [data-fuer]+[data-fuer]{margin-top:56px}
+@media(max-width:560px){.modus>div{padding:4px 10px;gap:2px}.modus button{padding:0 10px}.modus>div>button:first-child{width:100%;text-align:left}.modus span{margin:0 4px 0 10px}}
+@media print{.modus{display:none}}
+.neu{position:fixed;z-index:30;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);margin:0;padding:10px 12px 10px 20px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:16px;font-size:16px}.neu[hidden],#zu[hidden]{display:none}.neu button{min-height:44px;padding:0 16px;border:0;border-radius:2px;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;flex:none}
