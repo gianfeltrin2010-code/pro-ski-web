@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon-192.png">
+<title>Pro Ski Videoanalyse</title>
+<meta name="claude:search" content="Geschützter Zugang zu Pro Ski, der Videoanalyse für Skischulen und ihre Gäste. Man gibt das Passwort ein und öffnet damit die Website. Winterpanorama, Nachtblau, Schneeweiss.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.tor{position:relative;min-height:100svh;display:grid;align-items:center;padding:32px 24px;overflow:hidden;background:#0E1F2E}
+.tor picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.tor form{position:relative;width:min(420px,100%);margin-left:clamp(0px,8vw,120px);background:#F8FAFB;color:#0E1F2E;padding:36px 32px;display:grid;gap:16px}
+.tor h1{font-size:40px;line-height:1.05;margin:0}.tor p{margin:0}
+.tor label{display:grid;gap:6px;font-weight:600}.tor input{font:inherit;font-weight:400;padding:12px;min-height:48px;border:1px solid #6B7F8E;background:#fff;color:#0E1F2E;width:100%;box-sizing:border-box}
+.tor .cr{font-size:14px;color:#4d6070}.tor [role=alert]:empty{display:none}.tor [role=alert]{color:#A3242F;min-height:1.5em}
+@media(max-width:700px){.tor{align-items:end}.tor form{margin:0;padding:28px 22px}}
+</style>
+</head>
+<body>
+<main class="tor">
+  <picture><source media="(max-width:700px)" srcset="img/alpen-mobil.webp"><img src="img/alpen.webp" alt=""></picture>
+  <form id="f"><h1>Pro Ski</h1><p>Diese Seite ist geschützt. Gib das Passwort ein.</p>
+    <label for="pw">Passwort<input id="pw" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <button class="btn" id="go">Öffnen</button><p role="alert" id="m"></p><p class="cr">© 2026 Gian Feltrin. Built by Gian Feltrin</p></form>
+</main>
+<script>{
+const $ = i => document.getElementById(i), sub = globalThis.crypto && crypto.subtle; let blob;
+const load = async () => { const r = await fetch('daten/inhalt.bin'); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); };
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('go').disabled = true; $('m').textContent = ''; $('go').textContent = 'Wird geöffnet';
+  try {
+    if (!sub) throw new Error('Dieser Browser kann die Seite nicht entschlüsseln. Aktualisiere ihn.');
+    try { blob ||= await load(); } catch { throw new Error('Der Inhalt konnte nicht geladen werden. Prüfe das Internet.'); }
+    const k = await sub.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: blob.slice(0, 16), iterations: 600000 }, await sub.importKey('raw', new TextEncoder().encode($('pw').value.trim()), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let d; try { d = JSON.parse(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: blob.slice(16, 28) }, k, blob.slice(28)))); } catch { throw new Error('Das Passwort stimmt nicht.'); }
+    document.body.innerHTML = d.body; document.body.dataset.view = 'home'; globalThis.__mod = new URL('js/app.js', document.baseURI).href;
+    const s = document.createElement('script'); s.textContent = d.js; document.body.append(s);
+  } catch (x) { $('m').textContent = x.message; $('go').disabled = false; $('go').textContent = 'Öffnen'; $('pw').select(); }
+});
+}</script>
+</body>
+</html>

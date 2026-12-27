@@ -1,0 +1,8 @@
+Fremde Bausteine
+- vision_bundle.mjs, vision_wasm_internal.*: @mediapipe/tasks-vision 1.5.0, Google, Apache License 2.0
+  Geändert: Die Methode flush() des Statistik-Loggers sendet nichts mehr. Sonst unverändert.
+- pose_full.bin: MediaPipe Pose Landmarker (full), Google, Apache License 2.0. Umbenannt von pose_landmarker_full.task
+- mediabunny.min.mjs: Mediabunny 1.66.8, Mozilla Public License 2.0, unverändert
+Lizenztexte: https://www.apache.org/licenses/LICENSE-2.0  https://mozilla.org/MPL/2.0/  https://openfontlicense.org
+
+Schriften: Marcellus (Astigmatic) und Instrument Sans (Instrument), beide SIL Open Font License 1.1.
