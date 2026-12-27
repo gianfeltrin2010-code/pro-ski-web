@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Geschützter Zugang zu Pro Ski, der Videoanalyse für Skischulen und ihre Gäste. Man gibt das Passwort ein und öffnet damit die Website. Winterpanorama, Nachtblau, Schneeweiss.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="css/site.css?v=430a59159b6d">
+<link rel="stylesheet" href="css/site.css?v=4ff80cafd039">
 <style>
 .tor{position:relative;min-height:100svh;display:grid;align-items:center;padding:32px 24px;overflow:hidden;background:#0E1F2E}
 .tor picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
@@ -27,21 +27,21 @@
 <script>{
 const $ = i => document.getElementById(i), sub = globalThis.crypto && crypto.subtle; let blob;
 const wer = { '#skischule': 'Zugang für die Skischule.', '#lehrer': 'Zugang für Lehrpersonen.', '#gast': 'Zugang für Gäste.' }, zeig = () => { if ($('wer')) $('wer').textContent = (wer[location.hash] || 'Diese Seite ist geschützt.') + ' Gib das Passwort ein.'; }; zeig(); addEventListener('hashchange', zeig);
-const load = async () => { const r = await fetch('daten/inhalt.bin?v=430a59159b6d'); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); };
+const load = async () => { const r = await fetch('daten/inhalt.bin?v=4ff80cafd039'); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); };
 // Bis der Tab zugeht, bleibt der Zugang offen: gespeichert wird nur ein nicht auslesbarer Schlüssel, nie das Passwort.
 const tab = v => { try { if (v === undefined) return sessionStorage.getItem('proski-offen'); v ? sessionStorage.setItem('proski-offen', v) : sessionStorage.removeItem('proski-offen'); } catch {} return null; };
 const fach = f => new Promise(ok => { try { const r = indexedDB.open('proski-zugang', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onerror = r.onblocked = () => ok(); r.onsuccess = () => { try { const t = r.result.transaction('k', 'readwrite'), q = f(t.objectStore('k')); t.oncomplete = () => { r.result.close(); ok(q.result); }; t.onerror = t.onabort = () => ok(); } catch { ok(); } }; setTimeout(ok, 3000); } catch { ok(); } });
 const auf = async k => {
   const kopf = await (async () => { for (let i = 0; i < 4; i++) { const o = 16 + i * 72; try { return new Uint8Array(await sub.decrypt({ name: 'AES-GCM', iv: blob.slice(o, o + 12) }, k, blob.slice(o + 12, o + 72))); } catch {} } })(); if (!kopf) return false;
   const d = JSON.parse(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: blob.slice(304, 316) }, await sub.importKey('raw', kopf.slice(0, 32), 'AES-GCM', false, ['decrypt']), blob.slice(316))));
-  globalThis.__rolle = new TextDecoder().decode(kopf.slice(32)).trim(); globalThis.__stand = '430a59159b6d'; globalThis.__zu = async () => { const n = tab(); tab(''); try { sessionStorage.removeItem('proski-modus'); } catch {} if (n) await fach(s => s.delete(n)); location.replace(location.pathname + location.search); };
+  globalThis.__rolle = new TextDecoder().decode(kopf.slice(32)).trim(); globalThis.__stand = '4ff80cafd039'; globalThis.__zu = async () => { const n = tab(); tab(''); try { sessionStorage.removeItem('proski-modus'); } catch {} if (n) await fach(s => s.delete(n)); location.replace(location.pathname + location.search); };
   document.body.innerHTML = d.body; document.body.dataset.view = 'home'; globalThis.__mod = new URL('js/app.js', document.baseURI).href;
   const s = document.createElement('script'); s.textContent = d.js; document.body.append(s); return true;
 };
 (async () => {
   if (!sub) return; const n = tab(); if (n) { try { const k = await fach(s => s.get(n)); if (k) { blob ||= await load(); if (await auf(k)) return; } } catch {} tab(''); }
   fach(s => s.delete(IDBKeyRange.upperBound(String(Date.now() - 432e5)))); // Schlüssel nach 12 Stunden aufräumen
-  const neu = async () => { if (!$('pw') || $('pw').value || document.hidden) return; try { const v = (await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json()).v, u = new URL(location.href); if (v && v !== '430a59159b6d' && u.searchParams.get('v') !== v && !$('pw')?.value) { u.searchParams.set('v', v); location.replace(u); } } catch {} };
+  const neu = async () => { if (!$('pw') || $('pw').value || document.hidden) return; try { const v = (await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json()).v, u = new URL(location.href); if (v && v !== '4ff80cafd039' && u.searchParams.get('v') !== v && !$('pw')?.value) { u.searchParams.set('v', v); location.replace(u); } } catch {} };
   neu(); addEventListener('focus', neu); setInterval(neu, 60000);
 })();
 document.getElementById('f').addEventListener('submit', async e => {
